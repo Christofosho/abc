@@ -40,9 +40,9 @@ export class AbcFlashcard extends LitElement {
       padding: 1.5rem;
       border: none;
       border-radius: 2.25rem;
-      background: linear-gradient(155deg, #fde68a 0%, #fca5a5 65%, #f9a8d4 100%);
+      background: #fde68a;
       box-shadow:
-        0 1.5rem 3rem rgba(120, 53, 15, 0.18),
+        0 0.5rem 0.5rem rgba(120, 53, 15, 0.18),
         inset 0 0.25rem 0 rgba(255, 255, 255, 0.5);
       cursor: pointer;
       touch-action: manipulation;
@@ -71,7 +71,6 @@ export class AbcFlashcard extends LitElement {
       line-height: 0.8;
       letter-spacing: -0.04em;
       color: #7c2d12;
-      text-shadow: 0 0.35rem 0 rgba(255, 255, 255, 0.45);
     }
 
     .hint {
@@ -163,10 +162,10 @@ export class AbcFlashcard extends LitElement {
 
       <ol class="alphabet" aria-hidden="true">
         ${this.letters.map(
-          (letter, i) => html`
+      (letter, i) => html`
             <li class=${i === this.index ? 'current' : ''}>${letter}</li>
           `,
-        )}
+    )}
       </ol>
 
       <p class="progress" aria-live="polite">${this._progressLabel}</p>

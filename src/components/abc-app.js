@@ -142,15 +142,6 @@ export class AbcApp extends LitElement {
     this._advance();
   }
 
-  async _reset() {
-    this.currentIndex = 0;
-    try {
-      await this.adapter.clear();
-    } catch (error) {
-      console.warn('Could not reset progress.', error);
-    }
-  }
-
   render() {
     if (!this._ready) {
       return html`<main class="app"><p class="loading">Loading…</p></main>`;
@@ -166,9 +157,6 @@ export class AbcApp extends LitElement {
           .letters=${ALPHABET}
           @advance=${this._onAdvance}
         ></abc-flashcard>
-        <button class="reset" type="button" @click=${this._reset}>
-          Start over
-        </button>
       </main>
     `;
   }

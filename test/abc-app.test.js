@@ -80,25 +80,14 @@ describe('<abc-app>', () => {
     expect(flashcard(el).letter).toBe('V');
   });
 
-  it('resets progress back to A', async () => {
-    const adapter = new MemoryAdapter({ currentIndex: 10 });
-    const el = await mount(adapter);
-
-    el.shadowRoot.querySelector('.reset').click();
-    await settle(el);
-
-    expect(flashcard(el).letter).toBe('A');
-    await vi.waitFor(() => expect(adapter.progress.currentIndex).toBe(0));
-  });
-
   it('falls back to A when loading progress fails', async () => {
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => { });
     const el = await mount({
       async load() {
         throw new Error('offline');
       },
-      async save() {},
-      async clear() {},
+      async save() { },
+      async clear() { },
     });
 
     expect(flashcard(el).letter).toBe('A');
